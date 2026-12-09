@@ -1,6 +1,6 @@
 /***************************************************
  * FiberScript - A new web language language with
- * a new rendering engine. 
+ * a new rendering engine.
  *
  * Copyright (c) 2026-present FiberScript authors.
  * Licensed under the Apache License, Version 2.0.
@@ -13,18 +13,42 @@ package main
 
 import (
 	"fmt"
-	"os"
+	//"os"
+	"velocity/src/lexer"
+	"velocity/src/token"
 )
 
 func main() {
-	switch os.Args[1] {
-	case "help": // help commands
-		fmt.Println("Help");
 
-	case "version": // version command
-		fmt.Println("version: 0.1.0");
+	/*
+	if len(os.Args) < 2 {
+		fmt.Println("Usage: fiber help.")
+		os.Exit(1)
+	}
+
+	switch os.Args[2] {
+	case "help":  // help commands
+		fmt.Println("Help")
+
+	case "version":  // version command
+		fmt.Println("version: 0.1.0")
 
 	case "run": // run the command
-		// empty for now
+		fmt.Println("run")
+	
+	default:
+		fmt.Printf("Unknown command: \"%s\" Usage help.\n", os.Args[1])
+		os.Exit(1)
+	}
+	*/
+
+	// test the lexer
+	l := lexer.New("x = 10")
+	for {
+		tok := l.NextToken()
+		fmt.Println(tok.Type, tok.Literal)
+		if tok.Type == token.EOF {
+			break
+		}
 	}
 }
