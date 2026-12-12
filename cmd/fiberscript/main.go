@@ -43,7 +43,7 @@ func main() {
 	*/
 
 	// test the lexer
-	l := lexer.New("x = 10")
+	l := lexer.New("let x = 10")
 	for {
 		tok := l.NextToken()
 		fmt.Println(tok.Type, tok.Literal)
